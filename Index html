@@ -1,136 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixVanta - AI Photo Gallery</title>
-
+<title>PixVanta</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#101323;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-header{
-  padding:16px;
-  background:#191f38;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.logo{
-  font-size:24px;
-  font-weight:bold;
-  color:#a78bfa;
-}
-button{
-  background:#8b5cf6;
-  color:white;
-  border:0;
-  padding:12px 15px;
-  border-radius:9px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:disabled{opacity:.6}
-#account{
-  padding:15px;
-  text-align:center;
-  background:#202944;
-}
-#userInfo{color:#c4b5fd;margin-bottom:10px}
-.hero{
-  text-align:center;
-  padding:45px 15px;
-  background:linear-gradient(135deg,#30205c,#111827);
-}
-.hero h1{font-size:34px}
-.hero p{color:#ddd;line-height:1.6}
-.upload{
-  margin:20px auto;
-  padding:18px;
-  border:2px dashed #a78bfa;
-  border-radius:14px;
-  max-width:450px;
-}
+body{margin:0;background:#101323;color:white;font-family:Arial,sans-serif}
+header{padding:16px;background:#191f38;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa}
+button{background:#8b5cf6;color:white;border:0;padding:12px 15px;border-radius:9px;font-weight:bold}
+#account{text-align:center;padding:15px;background:#202944}
+#userInfo{color:#c4b5fd}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#30205c,#111827)}
+.upload{margin:20px auto;padding:18px;border:2px dashed #a78bfa;border-radius:14px;max-width:450px}
 section{padding:20px}
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-.photo{
-  background:#202944;
-  border-radius:12px;
-  overflow:hidden;
-}
-.photo img{
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  display:block;
-}
-.photo p{padding:0 10px}
-.stats{padding:0 10px 12px;color:#c4b5fd;font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo{background:#202944;border-radius:12px;overflow:hidden}
+.photo img{width:100%;height:190px;object-fit:cover}
+.photo p,.stats{padding:0 10px}
+.stats{color:#c4b5fd;font-size:13px;padding-bottom:12px}
 footer{text-align:center;padding:25px;color:#aaa}
-@media(min-width:650px){
-  .gallery{grid-template-columns:repeat(4,1fr)}
-}
+@media(min-width:650px){.gallery{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">PixVanta ✨</div>
-  <button id="loginBtn">Login with Google</button>
+<div class="logo">PixVanta ✨</div>
+<button id="loginBtn">Login with Google</button>
 </header>
 
 <div id="account">
-  <div id="userInfo">Please login to PixVanta</div>
-  <button id="logoutBtn" hidden>Logout</button>
-  <p id="status"></p>
+<div id="userInfo">Please login to PixVanta</div>
+<button id="logoutBtn" hidden>Logout</button>
+<p id="status"></p>
 </div>
 
 <div class="hero">
-  <h1>Welcome to PixVanta</h1>
-  <p>Discover beautiful AI-generated photography.<br>
-  Upload your creations and share them with the world.</p>
-
-  <div class="upload">
-    <input type="file" id="upload" accept="image/*" hidden>
-    <button id="uploadBtn">📸 Choose Your Photo</button>
-    <p>Upload your AI-generated images</p>
-  </div>
+<h1>Welcome to PixVanta</h1>
+<p>Discover beautiful AI-generated photography.<br>Upload your creations and share them with the world.</p>
+<div class="upload">
+<input type="file" id="upload" accept="image/*" hidden>
+<button id="uploadBtn">📸 Choose Your Photo</button>
+<p>Upload your AI-generated images</p>
+</div>
 </div>
 
 <section>
-  <h2>Explore Gallery</h2>
-
-  <div class="gallery" id="gallery">
-
-    <div class="photo">
-      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Demo portrait">
-      <p>AI Portrait</p>
-      <div class="stats">Demo photo</div>
-    </div>
-
-    <div class="photo">
-      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" alt="Demo portrait">
-      <p>Beautiful Portrait</p>
-      <div class="stats">Demo photo</div>
-    </div>
-
-  </div>
+<h2>Explore Gallery</h2>
+<div class="gallery" id="gallery">
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="AI portrait">
+<p>AI Portrait</p><div class="stats">Demo photo</div>
+</div>
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" alt="Portrait">
+<p>Beautiful Portrait</p><div class="stats">Demo photo</div>
+</div>
+</div>
 </section>
 
 <footer>
-  <p>PixVanta © 2026</p>
-  <p>Only fictional adult AI-generated images. No explicit content.</p>
+<p>PixVanta © 2026</p>
+<p>Only fictional adult AI-generated images. No explicit content.</p>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -138,118 +71,96 @@ footer{text-align:center;padding:25px;color:#aaa}
 
 <script>
 const firebaseConfig = {
-  apiKey: "AIzaSyC3qS1KI5es_XW3q1PIHhSaXaU-dFPK5XI",
-  authDomain: "pixvanta-e79a5.firebaseapp.com",
-  projectId: "pixvanta-e79a5",
-  storageBucket: "pixvanta-e79a5.firebasestorage.app",
-  messagingSenderId: "361599191039",
-  appId: "1:361599191039:web:f7182892b49a05fd02c9ca",
-  measurementId: "G-3M6Y8MBKQP"
+apiKey: "AIzaSyC3qS1KI5es_XW3q1PIHhSaXaU-dFPK5XI",
+authDomain: "pixvanta-e79a5.firebaseapp.com",
+projectId: "pixvanta-e79a5",
+storageBucket: "pixvanta-e79a5.firebasestorage.app",
+messagingSenderId: "361599191039",
+appId: "1:361599191039:web:f7182892b49a05fd02c9ca",
+measurementId: "G-3M6Y8MBKQP"
 };
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const provider = new firebase.auth.GoogleAuthProvider();
 
 const loginBtn = document.getElementById("loginBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 const userInfo = document.getElementById("userInfo");
 const statusText = document.getElementById("status");
 
-firebase.initializeApp(firebaseConfig);
-
-const auth = firebase.auth();
-const provider = new firebase.auth.GoogleAuthProvider();
-
 loginBtn.addEventListener("click", async function(){
-  loginBtn.disabled = true;
-  statusText.textContent = "Opening Google Login...";
-
-  try {
-    await auth.signInWithPopup(provider);
-  } catch(error) {
-    if (
-      error.code === "auth/popup-blocked" ||
-      error.code === "auth/popup-closed-by-user" ||
-      error.code === "auth/cancelled-popup-request"
-    ) {
-      try {
-        await auth.signInWithRedirect(provider);
-      } catch(redirectError) {
-        statusText.textContent = redirectError.message;
-      }
-    } else {
-      statusText.textContent = error.message;
-    }
-  } finally {
-    loginBtn.disabled = false;
-  }
+loginBtn.disabled = true;
+try{
+await auth.signInWithPopup(provider);
+}catch(error){
+if(error.code === "auth/popup-blocked"){
+try{
+await auth.signInWithRedirect(provider);
+}catch(e){statusText.textContent = e.message;}
+}else{
+statusText.textContent = error.message;
+}
+}finally{
+loginBtn.disabled = false;
+}
 });
 
 auth.getRedirectResult().catch(function(error){
-  statusText.textContent = error.message;
+statusText.textContent = error.message;
 });
 
 auth.onAuthStateChanged(function(user){
-  if(user){
-    userInfo.textContent = "Welcome, " + (user.displayName || user.email);
-    loginBtn.hidden = true;
-    logoutBtn.hidden = false;
-    statusText.textContent = "Login successful!";
-  } else {
-    userInfo.textContent = "Please login to PixVanta";
-    loginBtn.hidden = false;
-    logoutBtn.hidden = true;
-  }
+if(user){
+userInfo.textContent = "Welcome, " + (user.displayName || user.email);
+loginBtn.hidden = true;
+logoutBtn.hidden = false;
+statusText.textContent = "Login successful!";
+}else{
+userInfo.textContent = "Please login to PixVanta";
+loginBtn.hidden = false;
+logoutBtn.hidden = true;
+}
 });
 
-logoutBtn.addEventListener("click", async function(){
-  try {
-    await auth.signOut();
-    statusText.textContent = "You have logged out.";
-  } catch(error) {
-    statusText.textContent = error.message;
-  }
+logoutBtn.addEventListener("click",function(){
+auth.signOut().catch(function(error){
+statusText.textContent = error.message;
+});
 });
 
 document.getElementById("uploadBtn").addEventListener("click",function(){
-  document.getElementById("upload").click();
+document.getElementById("upload").click();
 });
 
 document.getElementById("upload").addEventListener("change",function(e){
-  const file = e.target.files[0];
-
-  if(!file) return;
-
-  if(!file.type.startsWith("image/")){
-    alert("Please select an image.");
-    return;
-  }
-
-  if(file.size > 5 * 1024 * 1024){
-    alert("Image must be smaller than 5 MB.");
-    return;
-  }
-
-  const url = URL.createObjectURL(file);
-  const card = document.createElement("div");
-  card.className = "photo";
-
-  const img = document.createElement("img");
-  img.src = url;
-  img.alt = "Uploaded AI image";
-
-  const p = document.createElement("p");
-  p.textContent = file.name;
-
-  const stats = document.createElement("div");
-  stats.className = "stats";
-  stats.textContent = "Your uploaded photo";
-
-  card.appendChild(img);
-  card.appendChild(p);
-  card.appendChild(stats);
-
-  document.getElementById("gallery").prepend(card);
-  e.target.value = "";
+const file = e.target.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){
+alert("Please select an image.");
+return;
+}
+if(file.size > 5*1024*1024){
+alert("Image must be smaller than 5 MB.");
+return;
+}
+const card = document.createElement("div");
+card.className = "photo";
+const img = document.createElement("img");
+img.src = URL.createObjectURL(file);
+img.alt = "Uploaded AI image";
+const p = document.createElement("p");
+p.textContent = file.name;
+const stats = document.createElement("div");
+stats.className = "stats";
+stats.textContent = "Your uploaded photo";
+card.appendChild(img);
+card.appendChild(p);
+card.appendChild(stats);
+document.getElementById("gallery").prepend(card);
+e.target.value = "";
 });
 </script>
-
 </body>
 </html>
+

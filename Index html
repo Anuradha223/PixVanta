@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixVanta - AI Photo Gallery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101323;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#191f38;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+button{background:#8b5cf6;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#30205c,#111827)}
+.hero h1{font-size:35px;margin:10px}
+.hero p{color:#ddd;line-height:1.6}
+.upload{margin:22px auto;padding:15px;border:2px dashed #a78bfa;border-radius:14px;max-width:450px}
+section{padding:20px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo{background:#202944;border-radius:12px;overflow:hidden}
+.photo img{width:100%;height:190px;object-fit:cover}
+.photo p{padding:0 10px}
+.stats{color:#c4b5fd;font-size:13px}
+footer{text-align:center;padding:25px;color:#aaa}
+input{max-width:100%}
+@media(min-width:650px){.gallery{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PixVanta ✨</div>
+<button onclick="document.getElementById('upload').click()">Upload Photo</button>
+</header>
+
+<div class="hero">
+<h1>Welcome to PixVanta</h1>
+<p>Discover beautiful AI-generated photography.<br>
+Upload your creations and share them with the world.</p>
+<div class="upload">
+<input type="file" id="upload" accept="image/*" hidden>
+<button onclick="document.getElementById('upload').click()">📸 Choose Your Photo</button>
+<p>Upload your AI-generated images</p>
+</div>
+</div>
+
+<section>
+<h2>Explore Gallery</h2>
+<div class="gallery" id="gallery">
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Portrait sample">
+<p>AI Portrait <br><span class="stats">Demo photo</span></p>
+</div>
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" alt="Portrait sample">
+<p>Beautiful Portrait <br><span class="stats">Demo photo</span></p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>PixVanta © 2026</p>
+<p>Only fictional adult AI-generated images. No explicit content.</p>
+</footer>
+
+<script>
+document.getElementById('upload').addEventListener('change',function(e){
+const file=e.target.files[0];
+if(!file)return;
+if(!file.type.startsWith('image/')){alert('Please choose an image');return;}
+const url=URL.createObjectURL(file);
+const card=document.createElement('div');
+card.className='photo';
+const img=document.createElement('img');
+img.src=url;
+img.alt='Uploaded photo';
+const p=document.createElement('p');
+p.textContent=file.name;
+card.appendChild(img);
+card.appendChild(p);
+document.getElementById('gallery').prepend(card);
+});
+</script>
+</body>
+</html>

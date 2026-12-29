@@ -1,166 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixVanta</title>
+<title>PixVanta - Creator Gallery</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101323;color:white;font-family:Arial,sans-serif}
-header{padding:16px;background:#191f38;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:bold;color:#a78bfa}
-button{background:#8b5cf6;color:white;border:0;padding:12px 15px;border-radius:9px;font-weight:bold}
-#account{text-align:center;padding:15px;background:#202944}
-#userInfo{color:#c4b5fd}
-.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#30205c,#111827)}
-.upload{margin:20px auto;padding:18px;border:2px dashed #a78bfa;border-radius:14px;max-width:450px}
-section{padding:20px}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.photo{background:#202944;border-radius:12px;overflow:hidden}
-.photo img{width:100%;height:190px;object-fit:cover}
-.photo p,.stats{padding:0 10px}
-.stats{color:#c4b5fd;font-size:13px;padding-bottom:12px}
-footer{text-align:center;padding:25px;color:#aaa}
-@media(min-width:650px){.gallery{grid-template-columns:repeat(4,1fr)}}
+body{
+ margin:0;background:#101323;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#191f38;padding:16px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap
+}
+.logo{font-size:25px;font-weight:bold;color:#d8a7ff}
+button{
+ background:#a855f7;color:white;border:0;
+ padding:11px 17px;border-radius:9px;
+ font-weight:bold;cursor:pointer;margin:4px
+}
+button:disabled{opacity:.5}
+input{
+ background:#202943;color:white;padding:12px;
+ border:1px solid #47516d;border-radius:9px;
+ width:100%;margin:7px 0
+}
+.container{max-width:1100px;margin:auto;padding:18px}
+.hero{
+ text-align:center;padding:45px 15px;
+ background:linear-gradient(120deg,#302052,#151b35);
+ border-radius:16px;margin-top:18px
+}
+.hero h1{font-size:35px;margin:8px}
+.hero p{color:#d3c9e8}
+.panel{
+ background:#1b2340;padding:18px;
+ border-radius:13px;margin:18px 0
+}
+.hidden{display:none!important}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+.photo{
+ background:#1b2340;border-radius:12px;
+ overflow:hidden;min-width:0
+}
+.photo img{
+ width:100%;height:210px;object-fit:cover;
+ display:block;background:#252d45
+}
+.photo-info{padding:11px}
+.photo-info p{color:#c9cde0;font-size:13px}
+.small{font-size:12px;color:#aeb8d0}
+#message{padding:12px;color:#f5d58b;white-space:pre-wrap}
+footer{text-align:center;color:#9ca6c2;padding:25px}
+@media(min-width:700px){
+ .gallery{grid-template-columns:repeat(3,1fr)}
+ .photo img{height:270px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">PixVanta ✨</div>
-<button id="loginBtn">Login with Google</button>
+ <div class="logo">✦ PixVanta</div>
+ <div>
+  <button id="loginBtn">Google Login</button>
+  <button id="logoutBtn" class="hidden">Logout</button>
+ </div>
 </header>
 
-<div id="account">
-<div id="userInfo">Please login to PixVanta</div>
-<button id="logoutBtn" hidden>Logout</button>
-<p id="status"></p>
-</div>
+<div class="container">
 
-<div class="hero">
-<h1>Welcome to PixVanta</h1>
-<p>Discover beautiful AI-generated photography.<br>Upload your creations and share them with the world.</p>
-<div class="upload">
-<input type="file" id="upload" accept="image/*" hidden>
-<button id="uploadBtn">📸 Choose Your Photo</button>
-<p>Upload your AI-generated images</p>
-</div>
-</div>
+ <section class="hero">
+  <h1>Every Creator Has a Story</h1>
+  <p>Discover beautiful creations. Share your creativity with the world.</p>
+  <button onclick="document.getElementById('uploadPanel').scrollIntoView({behavior:'smooth'})">
+   Upload Your Photo
+  </button>
+ </section>
 
-<section>
-<h2>Explore Gallery</h2>
-<div class="gallery" id="gallery">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="AI portrait">
-<p>AI Portrait</p><div class="stats">Demo photo</div>
+ <div id="message">Connecting to PixVanta...</div>
+
+ <section id="accountPanel" class="panel hidden">
+  <h2>My Creator Account</h2>
+  <p id="userInfo"></p>
+  <p id="creatorStats">Your photo views: 0</p>
+ </section>
+
+ <section id="uploadPanel" class="panel hidden">
+  <h2>Upload Your Photo</h2>
+  <input id="photoTitle" placeholder="Photo title">
+  <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+  <button id="uploadBtn">Upload Photo</button>
+  <p class="small">Only upload photos you own or have permission to share.</p>
+ </section>
+
+ <section>
+  <h2>Explore Creators</h2>
+  <div id="gallery" class="gallery">
+   <p>Loading photos...</p>
+  </div>
+ </section>
+
 </div>
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" alt="Portrait">
-<p>Beautiful Portrait</p><div class="stats">Demo photo</div>
-</div>
-</div>
-</section>
 
 <footer>
-<p>PixVanta © 2026</p>
-<p>Only fictional adult AI-generated images. No explicit content.</p>
+ PixVanta © 2026 · Creator Community
 </footer>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 
 <script>
+
+// STEP 1: Put your Firebase config here.
 const firebaseConfig = {
-apiKey: "AIzaSyC3qS1KI5es_XW3q1PIHhSaXaU-dFPK5XI",
-authDomain: "pixvanta-e79a5.firebaseapp.com",
-projectId: "pixvanta-e79a5",
-storageBucket: "pixvanta-e79a5.firebasestorage.app",
-messagingSenderId: "361599191039",
-appId: "1:361599191039:web:f7182892b49a05fd02c9ca",
-measurementId: "G-3M6Y8MBKQP"
+ apiKey: "PASTE_API_KEY",
+ authDomain: "PASTE_AUTH_DOMAIN",
+ projectId: "PASTE_PROJECT_ID",
+ storageBucket: "PASTE_STORAGE_BUCKET",
+ messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+ appId: "PASTE_APP_ID"
 };
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const provider = new firebase.auth.GoogleAuthProvider();
+// Firebase connection
+let auth, db, storage;
 
-const loginBtn = document.getElementById("loginBtn");
-const logoutBtn = document.getElementById("logoutBtn");
-const userInfo = document.getElementById("userInfo");
-const statusText = document.getElementById("status");
+const message = document.getElementById("message");
+const gallery = document.getElementById("gallery");
 
-loginBtn.addEventListener("click", async function(){
-loginBtn.disabled = true;
-try{
-await auth.signInWithPopup(provider);
-}catch(error){
-if(error.code === "auth/popup-blocked"){
-try{
-await auth.signInWithRedirect(provider);
-}catch(e){statusText.textContent = e.message;}
-}else{
-statusText.textContent = error.message;
+function say(text){
+ message.textContent = text;
 }
-}finally{
-loginBtn.disabled = false;
+
+function escapeHTML(value){
+ return String(value || "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
 }
-});
 
-auth.getRedirectResult().catch(function(error){
-statusText.textContent = error.message;
-});
+function startPixVanta(){
+ try{
+  if(firebaseConfig.apiKey === "PASTE_API_KEY"){
+   say("Firebase config अभी जोड़ना बाकी है।");
+   return;
+  }
 
-auth.onAuthStateChanged(function(user){
-if(user){
-userInfo.textContent = "Welcome, " + (user.displayName || user.email);
-loginBtn.hidden = true;
-logoutBtn.hidden = false;
-statusText.textContent = "Login successful!";
-}else{
-userInfo.textContent = "Please login to PixVanta";
-loginBtn.hidden = false;
-logoutBtn.hidden = true;
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  storage = firebase.storage();
+
+  auth.onAuthStateChanged(user => {
+   const loggedIn = !!user;
+
+   document.getElementById("loginBtn").classList.toggle("hidden",loggedIn);
+   document.getElementById("logoutBtn").classList.toggle("hidden",!loggedIn);
+   document.getElementById("accountPanel").classList.toggle("hidden",!loggedIn);
+   document.getElementById("uploadPanel").classList.toggle("hidden",!loggedIn);
+
+   if(user){
+    document.getElementById("userInfo").textContent =
+     "Creator: " + (user.displayName || user.email);
+    loadMyStats(user.uid);
+    say("Welcome to PixVanta!");
+   }else{
+    say("Login to upload your creations.");
+   }
+  });
+
+  loadGallery();
+
+ }catch(error){
+  say("Firebase error: " + error.message);
+ }
 }
-});
 
-logoutBtn.addEventListener("click",function(){
-auth.signOut().catch(function(error){
-statusText.textContent = error.message;
-});
-});
+// Google Login
+document.getElementById("loginBtn").onclick = async () => {
+ try{
+  const provider = new firebase.auth.GoogleAuthProvider();
+  await auth.signInWithPopup(provider);
+ }catch(error){
+  say("Login error: " + error.message);
+ }
+};
 
-document.getElementById("uploadBtn").addEventListener("click",function(){
-document.getElementById("upload").click();
-});
+// Logout
+document.getElementById("logoutBtn").onclick = async () => {
+ try{
+  await auth.signOut();
+ }catch(error){
+  say(error.message);
+ }
+};
 
-document.getElementById("upload").addEventListener("change",function(e){
-const file = e.target.files[0];
-if(!file)return;
-if(!file.type.startsWith("image/")){
-alert("Please select an image.");
-return;
+// Upload photo
+document.getElementById("uploadBtn").onclick = async () => {
+ const user = auth.currentUser;
+ const file = document.getElementById("photoFile").files[0];
+ const title = document.getElementById("photoTitle").value.trim();
+
+ if(!user){
+  say("Please login first.");
+  return;
+ }
+
+ if(!file){
+  say("Please select a photo.");
+  return;
+ }
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  say("Please select JPG, PNG or WEBP image.");
+  return;
+ }
+
+ if(file.size > 5 * 1024 * 1024){
+  say("Photo size must be under 5 MB.");
+  return;
+ }
+
+ if(!title){
+  say("Please enter a photo title.");
+  return;
+ }
+
+ const btn = document.getElementById("uploadBtn");
+ btn.disabled = true;
+ say("Uploading photo...");
+
+ try{
+  const photoId = db.collection("photos").doc().id;
+  const filePath = "photos/" + user.uid + "/" + photoId;
+  const fileRef = storage.ref().child(filePath);
+
+  await fileRef.put(file);
+  const imageUrl = await fileRef.getDownloadURL();
+
+  await db.collection("photos").doc(photoId).set({
+   title:title,
+   imageUrl:imageUrl,
+   ownerId:user.uid,
+   creatorName:user.displayName || "Creator",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   views:0
+  });
+
+  document.getElementById("photoTitle").value="";
+  document.getElementById("photoFile").value="";
+  say("Photo uploaded successfully!");
+  loadGallery();
+
+ }catch(error){
+  say("Upload error: " + error.message);
+ }finally{
+  btn.disabled = false;
+ }
+};
+
+// Load public gallery
+async function loadGallery(){
+ try{
+  const snapshot = await db.collection("photos")
+   .orderBy("createdAt","desc").limit(60).get();
+
+  gallery.innerHTML = "";
+
+  if(snapshot.empty){
+   gallery.innerHTML = "<p>No photos yet. Be the first creator!</p>";
+   return;
+  }
+
+  snapshot.forEach(doc => {
+   const p = doc.data();
+
+   const card = document.createElement("article");
+   card.className = "photo";
+
+   card.innerHTML = `
+    <img src="${escapeHTML(p.imageUrl)}" alt="${escapeHTML(p.title)}" loading="lazy">
+    <div class="photo-info">
+     <b>${escapeHTML(p.title)}</b>
+     <p>By ${escapeHTML(p.creatorName)}</p>
+     <span class="small">Views: ${Number(p.views)||0}</span>
+    </div>
+   `;
+
+   const img = card.querySelector("img");
+   img.addEventListener("click",()=>countView(doc.id));
+
+   gallery.appendChild(card);
+  });
+
+ }catch(error){
+  say("Gallery error: " + error.message);
+ }
 }
-if(file.size > 5*1024*1024){
-alert("Image must be smaller than 5 MB.");
-return;
+
+// Count a view (basic demo counter, not fraud-proof)
+async function countView(id){
+ try{
+  await db.collection("photos").doc(id).update({
+   views:firebase.firestore.FieldValue.increment(1)
+  });
+  loadGallery();
+ }catch(error){
+  console.log(error);
+ }
 }
-const card = document.createElement("div");
-card.className = "photo";
-const img = document.createElement("img");
-img.src = URL.createObjectURL(file);
-img.alt = "Uploaded AI image";
-const p = document.createElement("p");
-p.textContent = file.name;
-const stats = document.createElement("div");
-stats.className = "stats";
-stats.textContent = "Your uploaded photo";
-card.appendChild(img);
-card.appendChild(p);
-card.appendChild(stats);
-document.getElementById("gallery").prepend(card);
-e.target.value = "";
-});
+
+// Creator statistics
+async function loadMyStats(uid){
+ try{
+  const snap = await db.collection("photos")
+   .where("ownerId","==",uid).get();
+
+  let total = 0;
+  snap.forEach(doc=>total += Number(doc.data().views)||0);
+
+  document.getElementById("creatorStats").textContent =
+   "Your photos: " + snap.size + " | Total views: " + total;
+
+ }catch(error){
+  console.log(error);
+ }
+}
+
+startPixVanta();
+
 </script>
 </body>
 </html>
-
